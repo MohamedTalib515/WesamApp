@@ -1,0 +1,646 @@
+openapi: 3.1.0
+info:
+  # Do not change the title, if the title changes, the import paths will be broken
+  title: Api
+  version: 0.2.0
+  description: Wesam تعليم API
+servers:
+  - url: /api
+    description: Base API path
+tags:
+  - name: health
+  - name: brands
+  - name: parts
+  - name: branches
+  - name: customers
+  - name: training
+paths:
+  /healthz:
+    get:
+      operationId: healthCheck
+      tags: [health]
+      summary: Health check
+      responses:
+        "200":
+          description: Healthy
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/HealthStatus"
+
+  /brands:
+    get:
+      operationId: getBrands
+      tags: [brands]
+      summary: List all car brands
+      responses:
+        "200":
+          description: List of brands
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Brand"
+    post:
+      operationId: createBrand
+      tags: [brands]
+      summary: Create a car brand
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BrandInput"
+      responses:
+        "201":
+          description: Created brand
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Brand"
+
+  /brands/{id}:
+    patch:
+      operationId: updateBrand
+      tags: [brands]
+      summary: Update a brand
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BrandUpdate"
+      responses:
+        "200":
+          description: Updated brand
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Brand"
+    delete:
+      operationId: deleteBrand
+      tags: [brands]
+      summary: Delete a brand
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /parts:
+    get:
+      operationId: getParts
+      tags: [parts]
+      summary: List and search parts
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: brandId
+          in: query
+          schema:
+            type: integer
+        - name: model
+          in: query
+          schema:
+            type: string
+        - name: year
+          in: query
+          schema:
+            type: string
+        - name: category
+          in: query
+          schema:
+            type: string
+      responses:
+        "200":
+          description: List of parts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Part"
+    post:
+      operationId: createPart
+      tags: [parts]
+      summary: Create a part
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PartInput"
+      responses:
+        "201":
+          description: Created part
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Part"
+
+  /parts/import:
+    post:
+      operationId: importParts
+      tags: [parts]
+      summary: Import parts from Excel file
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              $ref: "#/components/schemas/ExcelFileInput"
+      responses:
+        "200":
+          description: Import result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ImportResult"
+
+  /parts/{id}:
+    patch:
+      operationId: updatePart
+      tags: [parts]
+      summary: Update a part
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PartUpdate"
+      responses:
+        "200":
+          description: Updated part
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Part"
+    delete:
+      operationId: deletePart
+      tags: [parts]
+      summary: Delete a part
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /flashcards:
+    get:
+      operationId: getFlashcards
+      tags: [training]
+      summary: Get flashcards for training (random order)
+      parameters:
+        - name: brandId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of flashcards
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Flashcard"
+
+  /game/questions:
+    get:
+      operationId: getGameQuestions
+      tags: [training]
+      summary: Get matching game questions
+      parameters:
+        - name: brandId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of game questions
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/GameQuestion"
+
+  /branches:
+    get:
+      operationId: getBranches
+      tags: [branches]
+      summary: List all branches
+      responses:
+        "200":
+          description: List of branches
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Branch"
+    post:
+      operationId: createBranch
+      tags: [branches]
+      summary: Create a branch
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BranchInput"
+      responses:
+        "201":
+          description: Created branch
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Branch"
+
+  /branches/{id}:
+    patch:
+      operationId: updateBranch
+      tags: [branches]
+      summary: Update a branch
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BranchUpdate"
+      responses:
+        "200":
+          description: Updated branch
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Branch"
+    delete:
+      operationId: deleteBranch
+      tags: [branches]
+      summary: Delete a branch
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /customers:
+    get:
+      operationId: getCustomers
+      tags: [customers]
+      summary: List all customers
+      responses:
+        "200":
+          description: List of customers
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Customer"
+    post:
+      operationId: createCustomer
+      tags: [customers]
+      summary: Create a customer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerInput"
+      responses:
+        "201":
+          description: Created customer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+
+  /customers/{id}:
+    patch:
+      operationId: updateCustomer
+      tags: [customers]
+      summary: Update a customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CustomerUpdate"
+      responses:
+        "200":
+          description: Updated customer
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Customer"
+    delete:
+      operationId: deleteCustomer
+      tags: [customers]
+      summary: Delete a customer
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+components:
+  schemas:
+    HealthStatus:
+      type: object
+      properties:
+        status:
+          type: string
+      required: [status]
+
+    Brand:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        slug:
+          type: string
+        icon:
+          type: ["string", "null"]
+        logoUrl:
+          type: ["string", "null"]
+      required: [id, name, slug]
+
+    BrandInput:
+      type: object
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+        icon:
+          type: string
+        logoUrl:
+          type: string
+      required: [name, slug]
+
+    Part:
+      type: object
+      properties:
+        id:
+          type: integer
+        nameAr:
+          type: string
+        oemCode:
+          type: string
+        brandId:
+          type: integer
+        brandName:
+          type: string
+        models:
+          type: string
+        years:
+          type: string
+        category:
+          type: ["string", "null"]
+        warehouseLocation:
+          type: ["string", "null"]
+        price:
+          type: number
+        isSimilar:
+          type: boolean
+          default: false
+      required: [id, nameAr, oemCode, brandId, brandName, models, years, price, isSimilar]
+
+    PartInput:
+      type: object
+      properties:
+        nameAr:
+          type: string
+        oemCode:
+          type: string
+        brandId:
+          type: integer
+        models:
+          type: string
+        years:
+          type: string
+        category:
+          type: string
+        warehouseLocation:
+          type: string
+        price:
+          type: number
+          default: 0
+        isSimilar:
+          type: boolean
+          default: false
+      required: [nameAr, oemCode, brandId, models, years]
+
+    ExcelFileInput:
+      type: object
+      properties:
+        brandId:
+          type: integer
+        file:
+          type: string
+          format: binary
+      required: [brandId, file]
+
+    PartUpdate:
+      type: object
+      properties:
+        nameAr:
+          type: string
+        oemCode:
+          type: string
+        brandId:
+          type: integer
+        models:
+          type: string
+        years:
+          type: string
+        category:
+          type: string
+        warehouseLocation:
+          type: string
+        price:
+          type: number
+        isSimilar:
+          type: boolean
+
+    BrandUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        slug:
+          type: string
+        icon:
+          type: string
+        logoUrl:
+          type: string
+
+    ImportResult:
+      type: object
+      properties:
+        imported:
+          type: integer
+        failed:
+          type: integer
+        errors:
+          type: array
+          items:
+            type: string
+      required: [imported, failed]
+
+    Flashcard:
+      type: object
+      properties:
+        id:
+          type: integer
+        nameAr:
+          type: string
+        brandName:
+          type: string
+        oemCode:
+          type: string
+        models:
+          type: string
+        years:
+          type: string
+      required: [id, nameAr, brandName, oemCode, models, years]
+
+    GameQuestion:
+      type: object
+      properties:
+        id:
+          type: integer
+        nameAr:
+          type: string
+        brandName:
+          type: string
+        correctOem:
+          type: string
+        options:
+          type: array
+          items:
+            type: string
+      required: [id, nameAr, brandName, correctOem, options]
+
+    Branch:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        location:
+          type: string
+        mapsUrl:
+          type: ["string", "null"]
+      required: [id, name, phone, location]
+
+    BranchInput:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        location:
+          type: string
+        mapsUrl:
+          type: string
+      required: [name, phone, location]
+
+    BranchUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        location:
+          type: string
+        mapsUrl:
+          type: string
+
+    Customer:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        phone:
+          type: string
+        location:
+          type: string
+      required: [id, name, phone, location]
+
+    CustomerInput:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        location:
+          type: string
+      required: [name, phone, location]
+
+    CustomerUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        phone:
+          type: string
+        location:
+          type: string

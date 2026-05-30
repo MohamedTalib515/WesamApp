@@ -1,0 +1,72 @@
+Design a modern, premium, high-end web application UI for an internal company system called "Wesam تعليم".
+
+The system is used by warehouse and sales employees in an automotive spare parts company to learn, search, and interact with OEM part data efficiently for types cars like Honda, Toyota, Mazda, etc .
+
+- NO sidebar on the main screen (focus on actions)
+- Top bar with company logo
+  - card actions:
+1-cars.
+2-Customers.
+3-Branches.
+4-asks.
+
+Firste screen cars include:
+Car prnd link Honda,Mazda,ToyoTa,Nissan,Isuzu .etc
+When user select a type car it's appears a new screen containes info in PDF file with location in warehouse also some is difficult to different between them make it in red color two things sames the same put there are a different and 
+ Search:
+- Large centered search bar
+- Instant results dropdown/list
+- Filters:
+  - Brand
+  - Model
+  - Year
+  - Category
+- Results shown as clean cards or table:
+  - Part name
+  - OEM code
+  - Compatibility
+Second screen Customers :
+Card-based layout
+- Each customer card includes:
+  - Name
+  - Location
+  - Phone number
+- Action buttons:
+  - Call
+  - WhatsApp
+- Clean icons and spacin.
+3th screen Branches:
+Branches include( Branches Page:
+- Cards for each branch:
+  - Branch name
+  - Location
+  - Phone
+- Button:
+  - Open in Google Maps)
+- Modular card-based layout
+4th screen agam:
+asks(it's like a game to helps employees memresing)
+Make it like that or anything you choose 
+📚 Training Module:
+- Flashcard UI with 3D flip animation
+- Centered large card:
+  - Front: Part Name + Car Brand
+  - Back: OEM code + Models + Years
+- Buttons:
+  - Easy
+  - Medium
+  - Hard
+- Smooth animations and feedback
+🎮 Matching Game:
+- Multiple-choice interface
+- Timer and score at top
+- Animated feedback for correct/incorrect answers
+- Gamified but still professional
+
+⚙️ Admin Features:
+- Admin can:
+  - Add/Edit customers and branches
+  - Upload Excel file to import data
+-add car type with name and icon
+
+User colors for that Logo and in Arabic fonts
