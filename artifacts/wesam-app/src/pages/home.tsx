@@ -6,6 +6,7 @@ export default function Home() {
   const cards = [
     {
       title: " قطع غيار السيارات",
+      description: "ابحث عن القطع حسب الماركة والرقم OEM والموديل.",
       href: "/cars",
       icon: Wrench,
       color: "bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20 dark:text-indigo-400",
@@ -13,6 +14,7 @@ export default function Home() {
     },
     {
       title: "الفروع",
+      description: "تصفح مواقع الفروع والمعلومات الأساسية لكل فرع.",
       href: "/branches",
       icon: MapPin,
       color: "bg-blue-50 text-blue-600 dark:bg-blue-900/20 dark:text-blue-400",
@@ -20,6 +22,7 @@ export default function Home() {
     },
     {
       title: "العملاء",
+      description: "اعرض بيانات العملاء والاتصال بهم بسرعة.",
       href: "/customers",
       icon: Users,
       color: "bg-amber-50 text-amber-600 dark:bg-amber-900/20 dark:text-amber-400",
@@ -27,6 +30,7 @@ export default function Home() {
     },   
     {
       title: "ألعاب",
+      description: "مارس التعرّف على القطع من خلال التحديات والاختبارات.",
       href: "/training",
       icon: Gamepad2,
       color: "bg-emerald-50 text-emerald-600 dark:bg-emerald-900/20 dark:text-emerald-400",

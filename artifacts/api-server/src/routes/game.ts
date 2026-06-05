@@ -30,15 +30,15 @@ router.get("/game/questions", async (req, res) => {
       .select({ oemCode: partsTable.oemCode })
       .from(partsTable);
 
-    const allOems = allOemCodes.map((r) => r.oemCode);
+    const allOems = allOemCodes.map((r: { oemCode: string }) => r.oemCode);
 
     function pickDistractors(correct: string, count: number): string[] {
-      const pool = allOems.filter((o) => o !== correct);
+      const pool = allOems.filter((o: string) => o !== correct);
       const shuffled = pool.sort(() => Math.random() - 0.5);
       return shuffled.slice(0, count);
     }
 
-    const questions = questionParts.map((p) => {
+    const questions = questionParts.map((p: { id: number; nameAr: string; brandName: string; oemCode: string }) => {
       const distractors = pickDistractors(p.oemCode, 3);
       const options = [p.oemCode, ...distractors].sort(() => Math.random() - 0.5);
       return {

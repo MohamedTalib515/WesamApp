@@ -1,5 +1,5 @@
 import { Link, useLocation } from "wouter";
-import wesamLogo from "@assets/1780143513494_1780143677862.png";
+import wesamLogo from "../../public/assets/logo.png";
 import { ReactNode, useState } from "react";
 import { Menu, X } from "lucide-react";
 

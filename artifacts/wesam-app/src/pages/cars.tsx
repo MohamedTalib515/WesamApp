@@ -39,17 +39,19 @@ function useAnimatedPlaceholder() {
   const [charIdx, setCharIdx] = useState(0);
   const [deleting, setDeleting] = useState(false);
   const [paused, setPaused] = useState(false);
-  const timerRef = useRef<ReturnType<typeof setTimeout>>();
+  const timerRef = useRef<number | null>(null);
 
   useEffect(() => {
     const current = SEARCH_EXAMPLES[exIdx];
     if (paused) {
-      timerRef.current = setTimeout(() => { setPaused(false); setDeleting(true); }, 1600);
-      return () => clearTimeout(timerRef.current);
+      timerRef.current = window.setTimeout(() => { setPaused(false); setDeleting(true); }, 1600);
+      return () => {
+        if (timerRef.current !== null) clearTimeout(timerRef.current);
+      };
     }
     if (!deleting) {
       if (charIdx < current.length) {
-        timerRef.current = setTimeout(() => {
+        timerRef.current = window.setTimeout(() => {
           setPlaceholder(current.slice(0, charIdx + 1));
           setCharIdx((c) => c + 1);
         }, 60);
@@ -58,7 +60,7 @@ function useAnimatedPlaceholder() {
       }
     } else {
       if (charIdx > 0) {
-        timerRef.current = setTimeout(() => {
+        timerRef.current = window.setTimeout(() => {
           setPlaceholder(current.slice(0, charIdx - 1));
           setCharIdx((c) => c - 1);
         }, 35);
@@ -67,7 +69,9 @@ function useAnimatedPlaceholder() {
         setExIdx((i) => (i + 1) % SEARCH_EXAMPLES.length);
       }
     }
-    return () => clearTimeout(timerRef.current);
+    return () => {
+      if (timerRef.current !== null) clearTimeout(timerRef.current);
+    };
   }, [charIdx, deleting, paused, exIdx]);
 
   return placeholder;

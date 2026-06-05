@@ -181,7 +181,7 @@ export async function seedDatabase(): Promise<void> {
     }
 
     const brands = await db.select().from(brandsTable);
-    const brandMap = new Map(brands.map((b) => [b.slug, b.id]));
+    const brandMap = new Map<string, number>(brands.map((b: { slug: string; id: number }) => [b.slug, b.id]));
 
     const allParts = [...HONDA_PARTS, ...TOYOTA_PARTS];
     const partsToInsert = allParts

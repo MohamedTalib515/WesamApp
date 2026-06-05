@@ -101,7 +101,17 @@ router.post("/parts/import", upload.single("file"), async (req, res): Promise<vo
 
         await db
           .insert(partsTable)
-          .values({ nameAr, oemCode, brandId, models, years, category, warehouseLocation, price, isSimilar })
+          .values({
+            nameAr,
+            oemCode,
+            brandId,
+            models,
+            years,
+            category,
+            warehouseLocation,
+            price: String(price),
+            isSimilar,
+          })
           .onConflictDoNothing();
         imported++;
       } catch {
@@ -123,9 +133,31 @@ router.post("/parts", async (req, res): Promise<void> => {
       res.status(400).json({ error: parsed.error.message });
       return;
     }
+    const partInput: {
+      nameAr: string;
+      oemCode: string;
+      brandId: number;
+      models: string;
+      years: string;
+      category?: string;
+      warehouseLocation?: string;
+      price: string;
+      isSimilar: boolean;
+    } = {
+      nameAr: parsed.data.nameAr,
+      oemCode: parsed.data.oemCode,
+      brandId: parsed.data.brandId,
+      models: parsed.data.models,
+      years: parsed.data.years,
+      category: parsed.data.category,
+      warehouseLocation: parsed.data.warehouseLocation,
+      price: String(parsed.data.price ?? 0),
+      isSimilar: parsed.data.isSimilar ?? false,
+    };
+
     const [row] = await db
       .insert(partsTable)
-      .values(parsed.data)
+      .values(partInput)
       .returning();
 
     const brand = await db.select().from(brandsTable).where(eq(brandsTable.id, row.brandId)).limit(1);
@@ -149,7 +181,27 @@ router.patch("/parts/:id", async (req, res): Promise<void> => {
       res.status(400).json({ error: parsed.error.message });
       return;
     }
-    const updates = parsed.data;
+    const updates: {
+      nameAr?: string;
+      oemCode?: string;
+      brandId?: number;
+      models?: string;
+      years?: string;
+      category?: string;
+      warehouseLocation?: string;
+      price?: string;
+      isSimilar?: boolean;
+    } = {
+      nameAr: parsed.data.nameAr,
+      oemCode: parsed.data.oemCode,
+      brandId: parsed.data.brandId,
+      models: parsed.data.models,
+      years: parsed.data.years,
+      category: parsed.data.category,
+      warehouseLocation: parsed.data.warehouseLocation,
+      price: parsed.data.price !== undefined ? String(parsed.data.price) : undefined,
+      isSimilar: parsed.data.isSimilar,
+    };
     if (Object.keys(updates).length === 0) {
       res.status(400).json({ error: "No fields to update" });
       return;
